@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage - Fauna in the Zoo</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zoo: {
+              50: "#f2fbf3",
+              100: "#e4f6e7",
+              200: "#c8ebcf",
+              300: "#99d8a7",
+              400: "#59b96c",
+              500: "#2f9a45",
+              600: "#237a35",
+              700: "#1d612c",
+              800: "#194d27",
+              900: "#153f22"
+            }
+          },
+          boxShadow: {
+            soft: "0 18px 45px rgba(21, 63, 34, 0.14)"
+          },
+          animation: {
+            floatSlow: "floatSlow 8s ease-in-out infinite",
+            floatMedium: "floatMedium 6s ease-in-out infinite",
+            pulseGlow: "pulseGlow 4s ease-in-out infinite",
+            gradientMove: "gradientMove 12s ease infinite"
+          },
+          keyframes: {
+            floatSlow: {
+              "0%, 100%": { transform: "translateY(0) translateX(0)" },
+              "50%": { transform: "translateY(-28px) translateX(18px)" }
+            },
+            floatMedium: {
+              "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+              "50%": { transform: "translateY(-18px) rotate(6deg)" }
+            },
+            pulseGlow: {
+              "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
+              "50%": { opacity: "0.85", transform: "scale(1.08)" }
+            },
+            gradientMove: {
+              "0%, 100%": { backgroundPosition: "0% 50%" },
+              "50%": { backgroundPosition: "100% 50%" }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body class="min-h-screen bg-zoo-50 text-slate-800">
+
+<nav class="sticky top-0 z-50 border-b border-white/10 bg-zoo-900/95 px-5 py-4 text-white shadow-lg backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+    <a href="dashboard.html" class="flex items-center gap-3">
+      <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xl">🦁</div>
+      <div>
+        <div class="font-extrabold leading-tight">Fauna in the Zoo</div>
+        <div class="text-xs text-zoo-100/80">Animal Care System</div>
+      </div>
+    </a>
+
+    <button id="navToggle" type="button" class="rounded-xl bg-white/10 px-3 py-2 text-xl md:hidden">☰</button>
+
+    <div id="navMenu" class="hidden absolute left-4 right-4 top-20 rounded-2xl border border-white/10 bg-zoo-900 p-3 shadow-soft md:static md:flex md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="dashboard.html">Dashboard</a>
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="habitats.html">Habitats</a>
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="schedule.html">Schedule</a>
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="manage.html">Manage</a>
+
+      <div class="my-2 h-px bg-white/10 md:my-0 md:h-6 md:w-px"></div>
+      <span class="block px-4 py-2 text-sm text-zoo-100">👤 Admin</span>
+      <a href="index.html" class="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700">Logout</a>
+    </div>
+  </div>
+</nav>
+
+
+<header class="bg-gradient-to-br from-zoo-800 via-zoo-700 to-zoo-500 px-5 py-12 text-center text-white">
+  <h1 class="text-3xl font-extrabold md:text-5xl">⚙️ Manage Zoo</h1>
+  <p class="mt-4 text-zoo-50/90">Add and configure animals and habitats</p>
+</header>
+
+<section class="mx-auto max-w-5xl px-5 py-8">
+  <div class="mb-5 flex flex-wrap gap-3">
+    <button class="rounded-xl bg-zoo-700 px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-zoo-900/10">🦁 Add Animal</button>
+    <button class="rounded-xl bg-white px-4 py-3 text-sm font-extrabold text-zoo-800 shadow-sm ring-1 ring-zoo-100">🌍 Add Habitat</button>
+    <button class="rounded-xl bg-white px-4 py-3 text-sm font-extrabold text-zoo-800 shadow-sm ring-1 ring-zoo-100">⚙️ Settings</button>
+  </div>
+
+  <div class="rounded-3xl border border-zoo-100 bg-white p-6 shadow-soft md:p-8">
+    <h2 class="text-2xl font-extrabold text-zoo-900">Add New Animal</h2>
+    <p class="mt-2 text-sm text-slate-500">Data yang ditambah masih tersimpan di localStorage browser.</p>
+
+    <form id="animalForm" class="mt-6 space-y-5">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label for="animalName" class="mb-2 block text-sm font-bold">Animal Name</label>
+          <input id="animalName" type="text" placeholder="e.g., Simba" required class="w-full rounded-xl border border-zoo-200 px-4 py-3 outline-none focus:border-zoo-500 focus:ring-4 focus:ring-zoo-100" />
+        </div>
+
+        <div>
+          <label for="habitatSelect" class="mb-2 block text-sm font-bold">Habitat</label>
+          <select id="habitatSelect" required class="w-full rounded-xl border border-zoo-200 px-4 py-3 outline-none focus:border-zoo-500 focus:ring-4 focus:ring-zoo-100">
+            <option value="">Select habitat</option>
+            <option>Savanna</option>
+            <option>Rainforest</option>
+            <option>Bamboo Forest</option>
+            <option>Arctic Zone</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="species" class="mb-2 block text-sm font-bold">Species</label>
+          <input id="species" type="text" placeholder="e.g., African Lion" required class="w-full rounded-xl border border-zoo-200 px-4 py-3 outline-none focus:border-zoo-500 focus:ring-4 focus:ring-zoo-100" />
+        </div>
+
+        <div>
+          <label for="temperature" class="mb-2 block text-sm font-bold">Temperature Range</label>
+          <input id="temperature" type="text" placeholder="e.g., 20-30°C" required class="w-full rounded-xl border border-zoo-200 px-4 py-3 outline-none focus:border-zoo-500 focus:ring-4 focus:ring-zoo-100" />
+        </div>
+      </div>
+
+      <div>
+        <label class="mb-3 block text-sm font-bold">Diet (Select all that apply)</label>
+        <div class="grid gap-3 rounded-2xl border border-zoo-100 bg-zoo-50 p-4 sm:grid-cols-2 md:grid-cols-4">
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Meat" /> Meat</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Fish" /> Fish</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Vegetables" /> Vegetables</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Fruits" /> Fruits</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Hay" /> Hay</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Bamboo" /> Bamboo</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Squid" /> Squid</label>
+          <label class="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm"><input type="checkbox" value="Krill" /> Krill</label>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full rounded-xl bg-zoo-700 px-5 py-3 font-extrabold text-white shadow-lg shadow-zoo-900/10 transition hover:bg-zoo-800 active:scale-[0.99]">
+        Add Animal
+      </button>
+    </form>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/page.js"></script>
+
+</body>
+</html>

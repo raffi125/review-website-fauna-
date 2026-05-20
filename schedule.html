@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule - Fauna in the Zoo</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zoo: {
+              50: "#f2fbf3",
+              100: "#e4f6e7",
+              200: "#c8ebcf",
+              300: "#99d8a7",
+              400: "#59b96c",
+              500: "#2f9a45",
+              600: "#237a35",
+              700: "#1d612c",
+              800: "#194d27",
+              900: "#153f22"
+            }
+          },
+          boxShadow: {
+            soft: "0 18px 45px rgba(21, 63, 34, 0.14)"
+          },
+          animation: {
+            floatSlow: "floatSlow 8s ease-in-out infinite",
+            floatMedium: "floatMedium 6s ease-in-out infinite",
+            pulseGlow: "pulseGlow 4s ease-in-out infinite",
+            gradientMove: "gradientMove 12s ease infinite"
+          },
+          keyframes: {
+            floatSlow: {
+              "0%, 100%": { transform: "translateY(0) translateX(0)" },
+              "50%": { transform: "translateY(-28px) translateX(18px)" }
+            },
+            floatMedium: {
+              "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+              "50%": { transform: "translateY(-18px) rotate(6deg)" }
+            },
+            pulseGlow: {
+              "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
+              "50%": { opacity: "0.85", transform: "scale(1.08)" }
+            },
+            gradientMove: {
+              "0%, 100%": { backgroundPosition: "0% 50%" },
+              "50%": { backgroundPosition: "100% 50%" }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body class="min-h-screen bg-zoo-50 text-slate-800">
+
+<nav class="sticky top-0 z-50 border-b border-white/10 bg-zoo-900/95 px-5 py-4 text-white shadow-lg backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+    <a href="dashboard.html" class="flex items-center gap-3">
+      <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xl">🦁</div>
+      <div>
+        <div class="font-extrabold leading-tight">Fauna in the Zoo</div>
+        <div class="text-xs text-zoo-100/80">Animal Care System</div>
+      </div>
+    </a>
+
+    <button id="navToggle" type="button" class="rounded-xl bg-white/10 px-3 py-2 text-xl md:hidden">☰</button>
+
+    <div id="navMenu" class="hidden absolute left-4 right-4 top-20 rounded-2xl border border-white/10 bg-zoo-900 p-3 shadow-soft md:static md:flex md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="dashboard.html">Dashboard</a>
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="habitats.html">Habitats</a>
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="schedule.html">Schedule</a>
+      <a class="nav-item rounded-xl px-4 py-2 text-sm font-bold transition hover:bg-white/10" href="manage.html">Manage</a>
+
+      <div class="my-2 h-px bg-white/10 md:my-0 md:h-6 md:w-px"></div>
+      <span class="block px-4 py-2 text-sm text-zoo-100">👤 Admin</span>
+      <a href="index.html" class="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700">Logout</a>
+    </div>
+  </div>
+</nav>
+
+
+<header class="bg-gradient-to-br from-zoo-800 via-zoo-700 to-zoo-500 px-5 py-12 text-center text-white">
+  <h1 class="text-3xl font-extrabold md:text-5xl">📅 Daily Schedule</h1>
+  <p class="mt-4 text-zoo-50/90">Today’s tasks: <span id="scheduleProgress">3 / 6</span> completed</p>
+</header>
+
+<section class="mx-auto max-w-7xl px-5 py-8">
+  <div class="overflow-hidden rounded-3xl border border-zoo-100 bg-white shadow-soft">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[820px] text-left">
+        <thead class="bg-zoo-100 text-zoo-900">
+          <tr>
+            <th class="px-5 py-4 text-sm font-extrabold">Animal</th>
+            <th class="px-5 py-4 text-sm font-extrabold">Task</th>
+            <th class="px-5 py-4 text-sm font-extrabold">Time</th>
+            <th class="px-5 py-4 text-sm font-extrabold">Keeper</th>
+            <th class="px-5 py-4 text-sm font-extrabold">Status</th>
+            <th class="px-5 py-4 text-sm font-extrabold">Action</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody" class="divide-y divide-zoo-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/page.js"></script>
+
+</body>
+</html>
